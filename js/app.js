@@ -33,7 +33,7 @@ function span(a, b) {                       // years a to b, b = null for "today
   if (b === null) return fmt(a) + " – today";
   if (a === b) return fmt(a);
   if (a < 0 && b < 0) return -a + "–" + -b + " BCE";
-  return fmt(a) + " – " + fmt(b);
+  return a < 0 ? fmt(a) + " – " + b + " CE" : a + "–" + b + (b < 1000 ? " CE" : "");
 }
 
 /* ============================================================ who holds what */
@@ -360,7 +360,7 @@ function fillWiki(title) {
   }).catch(() => { slot.innerHTML = '<p class="note">The Wikipedia summary could not be loaded.</p>'; });
 }
 const sources = (w, s = []) => `<h3>Sources</h3><ul class="src">${[...new Set(s)].map(k => `<li><a href="${esc(SOURCES[k][1])}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a></li>`).join("")}${[...new Set([].concat(w))].map(t => `<li><a href="${wikiUrl(t)}" target="_blank" rel="noopener">Wikipedia: ${esc(t)}</a></li>`).join("")}</ul>`;
-const rulerRows = list => `<div class="rows">${list.map(r => { const h = hold(r.h), end = r.end; return `<button class="row${year >= r.y && (end === null || year < end) ? " now" : ""}" data-year="${r.y}">${chip(h)}<span>${esc(h.name)}<span class="y">${span(r.y, end)}</span></span></button>`; }).join("")}</div>`;
+const rulerRows = list => `<div class="rows">${list.map(r => { const h = hold(r.h), end = r.end; return `<button class="row${year >= r.y && (end === null || year < end) ? " now" : ""}" data-year="${r.y}">${chip(h)}<span>${esc(h.name)}<span class="y">${span(r.y, end)}${r.h.includes("<") ? ", " + esc(h.status.replace(/^V/, "v")) : ""}</span></span></button>`; }).join("")}</div>`;
 
 const VIEWS = {
   welcome: () => ({ id: "welcome", html: `<h2>Who ruled this land?</h2>
@@ -381,7 +381,7 @@ const VIEWS = {
   now: () => {
     const c = CHANGES[ki], n = CHANGES[ki + 1], p = CHANGES[ki - 1], seen = new Set();
     const order = Object.entries(STATES[ki]).sort((a, b) => FOCUS.has(b[0]) - FOCUS.has(a[0]));
-    const rows = order.filter(([, h]) => h !== "tribes" && !seen.has(h) && seen.add(h)).map(([z, h]) => `<button class="row" data-zone="${z}">${chip(hold(h))}<span>${esc(hold(h).name)}</span></button>`).join("");
+    const rows = order.filter(([, h]) => h !== "tribes" && !seen.has(h) && seen.add(h)).map(([z, h]) => `<button class="row" data-zone="${z}">${chip(hold(h))}<span>${esc(hold(h).name)}${h.includes("<") ? `<span class="y">${esc(hold(h).status)}</span>` : ""}</span></button>`).join("");
     const today = year === LAST_YEAR, exact = c.y === year && !today;
     return { id: "now" + ki + exact, wiki: c.w, html: (exact ? `<div class="years" style="margin-bottom:2px">${fmt(c.y)}</div><h2>${esc(c.t)}</h2><p>${esc(c.n)}</p>`
       : `<h2>${today ? "Today" : esc(periodAt(year).name)}</h2>${today ? `<p>${esc(TODAY.n)}</p><p class="note">Checked on ${LAST_CHECKED}.</p>` : ""}<p>Latest change, ${fmt(c.y)}: <b>${esc(c.t)}</b>. ${esc(c.n)}</p>`) + `<h3>On the map</h3><div class="rows">${rows}</div>
