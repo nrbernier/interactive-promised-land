@@ -400,7 +400,7 @@ const VIEWS = {
     const nameNow = cityName(c, year);
     return { id: "city" + c.id + (now ? now.y : "x") + nameNow, wiki: c.w, html: `<h2>${esc(nameNow)}</h2>
       ${nm.length > 1 || c.also ? `<div class="where">${[nm.length > 1 ? "Names over time: " + nm.map(esc).join(", ") : "", c.also ? esc(c.also) : ""].filter(Boolean).join(". ")}</div>` : ""}
-      ${now ? `<p class="status">${chip(h)} ${esc(h.name)}, ${span(now.y, now.end)}</p>` : `<p class="status">Not a town in ${fmt(year)}</p>`}<p>${esc(c.text)}</p><div class="wikislot"></div>
+      ${now ? `<p class="status">${chip(h)} ${esc(h.name)}, ${span(now.y, now.end)}</p>` : `<p class="status">Not on the map in ${fmt(year)}</p>`}<p>${esc(c.text)}</p><div class="wikislot"></div>
       <h3>Everyone who ruled ${esc(nameNow)}</h3>${rulerRows(list)}${sources(c.w, c.s)}` };
   },
   event: () => {

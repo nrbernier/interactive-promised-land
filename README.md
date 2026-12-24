@@ -32,6 +32,8 @@ node tools/check.js
 
 The present-day situation was last checked on 24 December 2026. To update it, add to `CHANGES`, `EVENTS` and `TODAY`, and change `LAST_YEAR` and `LAST_CHECKED`.
 
+When a script or the stylesheet changes, raise the `?v=` number in `index.html` so that phones fetch the new version.
+
 ## Files
 
 | File | What it is |
