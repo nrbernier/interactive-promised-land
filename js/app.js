@@ -344,7 +344,7 @@ function wikiSummary(title) {
   return wikiCache[title] = wikiCache[title] || fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_")))
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete wikiCache[title]; throw e; });
 }
-function fillWiki(title, noText) {
+function fillWiki(title) {
   const slot = body.querySelector(".wikislot"); if (!slot) return;
   slot.innerHTML = '<p class="loading">Loading from Wikipedia…</p>';
   wikiSummary(title).then(d => {
@@ -354,8 +354,8 @@ function fillWiki(title, noText) {
       const o = d.originalimage || d.thumbnail, big = o.width > 520 && /\/\d+px-/.test(d.thumbnail.source) ? d.thumbnail.source.replace(/\/\d+px-/, "/500px-") : o.source;
       h += `<img alt="" src="${esc(big)}" data-small="${esc(d.thumbnail.source)}">`;
     }
-    if (d.extract && !noText) h += `<p class="wiki">${esc(d.extract)}</p>`;
-    slot.innerHTML = h;
+    if (d.extract) h += `<p class="wiki">${esc(d.extract)}</p>`;
+    slot.innerHTML = h && `<section class="wikibox"><div class="wikihead">From Wikipedia: <a href="${wikiUrl(title)}" target="_blank" rel="noopener">${esc(title)}</a></div>${h}<div class="wikifoot">Text by Wikipedia authors, CC BY-SA. Not written for this map.</div></section>`;
     const img = slot.querySelector("img"); if (img) img.onerror = () => { img.onerror = () => img.remove(); img.src = img.dataset.small; };
   }).catch(() => { slot.innerHTML = '<p class="note">The Wikipedia summary could not be loaded.</p>'; });
 }
@@ -386,7 +386,7 @@ const VIEWS = {
     return { id: "now" + ki + exact, wiki: c.w, html: (exact ? `<div class="years" style="margin-bottom:2px">${fmt(c.y)}</div><h2>${esc(c.t)}</h2><p>${esc(c.n)}</p>`
       : `<h2>${today ? "Today" : esc(periodAt(year).name)}</h2>${today ? `<p>${esc(TODAY.n)}</p><p class="note">Checked on ${LAST_CHECKED}.</p>` : ""}<p>Latest change, ${fmt(c.y)}: <b>${esc(c.t)}</b>. ${esc(c.n)}</p>`) + `<h3>On the map</h3><div class="rows">${rows}</div>
       <div class="steps">${p ? `<button data-year="${p.y}" data-now="1"><span>${fmt(p.y)}</span>${esc(p.t)}</button>` : "<i></i>"}${n ? `<button class="next" data-year="${n.y}" data-now="1"><span>${fmt(n.y)}</span>${esc(n.t)}</button>` : ""}</div>
-      <h3>From Wikipedia</h3><div class="wikislot"></div>${sources(c.w, today ? [...TODAY.s, ...c.s] : c.s)}` };
+      <div class="wikislot"></div>${sources(c.w, today ? [...TODAY.s, ...c.s] : c.s)}` };
   },
   zone: () => {
     const list = rulers(sel.z), r = list.find((q, i) => year >= q.y && (q.end === null || year < q.end)), h = hold(r.h);
@@ -405,7 +405,7 @@ const VIEWS = {
   },
   event: () => {
     const e = EVENTS[sel.i];
-    return { id: "event" + sel.i, wiki: e.w, noText: e.ownText, html: `<div class="years" style="margin-bottom:2px">${fmt(e.y)}</div><h2>${esc(e.t)}</h2><p>${esc(e.n)}</p>
+    return { id: "event" + sel.i, wiki: e.w, html: `<div class="years" style="margin-bottom:2px">${fmt(e.y)}</div><h2>${esc(e.t)}</h2><p>${esc(e.n)}</p>
       ${e.layer ? `<p><button class="lychip" data-ly="${e.layer}">Show the ${esc(LAYERS[e.layer].name.replace(/^the /i, ""))} on the map</button></p>` : ""}<div class="wikislot"></div>
       <div class="steps">${sel.i ? `<button data-event="${sel.i - 1}"><span>${fmt(EVENTS[sel.i - 1].y)}</span>${esc(EVENTS[sel.i - 1].t)}</button>` : "<i></i>"}${EVENTS[sel.i + 1] ? `<button class="next" data-event="${sel.i + 1}"><span>${fmt(EVENTS[sel.i + 1].y)}</span>${esc(EVENTS[sel.i + 1].t)}</button>` : ""}</div>${sources(e.w, e.s)}` };
   }
@@ -418,7 +418,7 @@ function render(scroll) {
   const same = !scroll && shown.slice(0, 4) === v.id.slice(0, 4), top = panel.scrollTop;
   shown = v.id; body.innerHTML = v.html; panel.scrollTop = same ? top : 0;
   clearTimeout(wikiTimer);
-  if (v.wiki) { if (wikiCache[v.wiki]) fillWiki(v.wiki, v.noText); else wikiTimer = setTimeout(() => fillWiki(v.wiki, v.noText), 250); }   // wait while the timeline is moving
+  if (v.wiki) { if (wikiCache[v.wiki]) fillWiki(v.wiki); else wikiTimer = setTimeout(() => fillWiki(v.wiki), 250); }   // wait while the timeline is moving
 }
 function select(s, keepYear) {
   sel = s; shown = "";

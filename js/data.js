@@ -750,8 +750,7 @@ const TODAY = {
   s:["hoc_gaza","dpa_yellow","chatham_wb","reuters_leb","reuters_syr"]
 };
 
-/* ---------------------------------------------------------------- events: at = where the pin goes,
-   ownText = show only the text written here, not the Wikipedia summary */
+/* ---------------------------------------------------------------- events: at = where the pin goes */
 const EVENTS = [
   { y:-1000, t:"Kingdom of David", w:"David", s:["whe_jeru"], at:[31.774,35.236], n:"By tradition, David makes Jerusalem his capital around this time." },
   { y:-957, t:"First Temple", w:"Solomon's Temple", s:["whe_jeru"], at:[31.778,35.235], n:"Solomon builds the First Temple in Jerusalem, according to the Bible." },
@@ -797,7 +796,7 @@ const EVENTS = [
   { y:1929, t:"1929 riots", w:"1929 Palestine riots", s:["un_timeline"], at:[31.53,35.1], n:"A dispute over the Western Wall turns into a week of killing: 133 Jews and at least 116 Arabs die, with massacres of Jews in Hebron and Safed." },
   { y:1936, t:"Arab revolt", w:"1936–1939 Arab revolt in Palestine", s:["un_timeline"], at:[32.22,35.26], n:"A general strike and uprising against British rule and Jewish immigration. Britain crushes it by 1939." },
   { y:1947, t:"UN partition plan", w:"United Nations Partition Plan for Palestine", s:["av_181","un_map"], at:[31.778,35.23], layer:"part", n:"The UN votes on 29 November to divide Palestine into an Arab and a Jewish state, with Jerusalem under international rule. The Jewish Agency accepts; Arab leaders reject it. Civil war begins." },
-  { y:1948, t:"Independence and Nakba", w:"Nakba", ownText:true, s:["un_part2"], at:[32.066,34.777], n:"Israel declares independence on 14 May. About 700,000 Palestinians flee or are expelled during the war and may not return. Palestinians call it the Nakba, the catastrophe." },
+  { y:1948, t:"Independence and Nakba", w:"Israeli Declaration of Independence", s:["un_part2"], at:[32.066,34.777], n:"Israel declares independence on 14 May. About 700,000 Palestinians flee or are expelled during the war and may not return. Palestinians call it the Nakba, the catastrophe." },
   { y:1949, t:"Armistice lines", w:"1949 Armistice Agreements", s:["av_arm_jo","av_arm_eg"], at:[31.8,35.0], n:"Agreements with Egypt, Lebanon, Jordan and Syria fix the 'Green Line'." },
   { y:1956, t:"Suez Crisis", w:"Suez Crisis", s:["un_timeline"], at:[30.6,32.3], n:"Israel, Britain and France attack Egypt after it nationalises the Suez Canal, then have to withdraw." },
   { y:1964, t:"PLO founded", w:"Palestine Liberation Organization", s:["un_timeline"], n:"The Palestine Liberation Organization is set up at the initiative of the Arab League." },
